@@ -10,7 +10,9 @@ jobs:
         with:
           channel: 'stable'
       - run: flutter create --org com.tsara.ohabolana --project-name ohabolana_app .
+      - run: sed -i 's/android:label="ohabolana_app"/android:label="Ohabolan’ny Ntaolo"/g' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
+      - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v5
         with:
